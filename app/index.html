@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Game Analytics Dashboard</title>
+</head>
+
+<body>
+    <h1>Realtime logs from all games:</h1>
+    <ul id="events"></ul>
+
+    <script>
+        const ws = new WebSocket("ws://127.0.0.1:8000/api/ws/live");
+
+        ws.onmessage = function (event) {
+            const data = JSON.parse(event.data);
+            const list = document.getElementById('events');
+            const item = document.createElement('li');
+
+            item.innerHTML = `<b>[${data.game_id.toUpperCase()}]</b> ${data.event_type} | Player: <u>${data.player_id}</u> | Data: ${JSON.stringify(data.payload)}`;
+
+            list.insertBefore(item, list.firstChild);
+        };
+    </script>
+</body>
+
+</html>
